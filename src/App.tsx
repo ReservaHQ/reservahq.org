@@ -84,9 +84,9 @@ const copy: Record<Locale, LocaleCopy> = {
     navLabel: 'Navegación principal',
     viewProducts: 'Ver productos',
     kicker: 'Un pequeño equipo, grandes herramientas',
-    titleBefore: 'Hacemos que',
+    titleBefore: 'Simplificamos que ',
     titleEmphasis: 'hacer',
-    titleAfter: 'sea más fácil.',
+    titleAfter: ' sea más fácil.',
     intro:
       'ReservaHQ crea productos digitales para negocios que cuidan su tiempo, sus clientes y cada detalle de lo que hacen.',
     ecosystemCta: 'Conocé el ecosistema',
@@ -130,7 +130,7 @@ function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'light'
   const saved = window.localStorage.getItem('reservahq-theme')
   if (saved === 'light' || saved === 'dark') return saved
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'light'
 }
 
 function applyTheme(theme: Theme) {
