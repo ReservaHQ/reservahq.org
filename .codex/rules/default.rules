@@ -1,5 +1,17 @@
 # Reglas de ejecución de comandos para Codex CLI en reservahq.org
-# Sitio estático: no hay justfile, módulo Go ni CI runner. Solo recetas pnpm reales.
+# Sitio estático: justfile + pnpm; sin módulo Go ni CI runner.
+
+prefix_rule(
+    pattern = ["just", ["install", "dev", "typecheck", "build", "preview", "deploy-pages", "cf-whoami"]],
+    decision = "allow",
+    justification = "Recetas just estándar del sitio.",
+)
+
+prefix_rule(
+    pattern = ["just", "deploy"],
+    decision = "prompt",
+    justification = "Deploy manual a Cloudflare Pages requiere autorización explícita.",
+)
 
 prefix_rule(
     pattern = ["pnpm", ["install", "dev", "typecheck", "build", "preview"]],
@@ -34,4 +46,4 @@ prefix_rule(
     decision = "prompt",
     justification = "Borrar worktrees es destructivo y requiere confirmación manual.",
 )
-# Sin comandos de despliegue: Cloudflare Pages publica desde main.
+# Cloudflare Pages publica desde main en push; `just deploy` es opcional y manual.

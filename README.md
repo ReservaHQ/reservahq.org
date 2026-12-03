@@ -17,6 +17,15 @@ pnpm build
 pnpm preview
 ```
 
+## Deploy manual (Wrangler)
+
+```bash
+cp .env.example .env
+# Completar CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID (ver comentarios en .env.example)
+pnpm install
+just deploy
+```
+
 ## Cloudflare Pages
 
 Crear un proyecto Pages conectado a `ReservaHQ/reservahq.org` con:

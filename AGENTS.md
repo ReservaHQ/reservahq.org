@@ -12,7 +12,7 @@ There is no generated code, seed data or Go module here. Avoid reading `dist/`, 
 
 ## Agent tooling compatibility
 
-- `opencode.json` uses the OpenCode **V1** config format, validated by real load of OpenCode 1.19.6 (`debug config --pure`, exit 0). Commands are the repo's own pnpm scripts; no `just` or Go toolchain.
+- `opencode.json` uses the OpenCode **V1** config format, validated by real load of OpenCode 1.19.6 (`debug config --pure`, exit 0). Prefer `just` recipes when listed below; they wrap the same `pnpm` scripts.
 - Codex loads `.codex/` only after the project is trusted; project-local rules need that trust.
 
 ## Collaboration workflow
@@ -23,19 +23,20 @@ For non-trivial work, present a short implementation plan (goal, files to change
 
 | Task | Command |
 | --- | --- |
-| Install | `pnpm install` |
-| Dev server | `pnpm dev` |
-| Typecheck | `pnpm typecheck` |
-| Build | `pnpm build` |
-| Preview | `pnpm preview` |
+| Install | `just install` or `pnpm install` |
+| Dev server | `just dev` or `pnpm dev` |
+| Typecheck | `just typecheck` or `pnpm typecheck` |
+| Build | `just build` or `pnpm build` |
+| Preview | `just preview` or `pnpm preview` |
+| Deploy Pages | `just deploy` (manual; needs `.env` — see `.env.example`) |
 
 ## Verification
 
-Run `pnpm typecheck` and `pnpm build` before opening a PR. No `just` recipes, Go toolchain or CI runner exist in this repo — do not invent them.
+Run `just typecheck` and `just build` (or the `pnpm` equivalents) before opening a PR. No Go toolchain or CI runner exist in this repo — do not invent them.
 
 ## Deployment
 
-Published by Cloudflare Pages from `main` (`pnpm build`, output `dist`). No manual deploy command is documented in this repository.
+Cloudflare Pages also builds from `main` on push (`pnpm build` → `dist`). For manual uploads, copy `.env.example` to `.env`, set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run `just deploy`. Do not deploy to production without explicit authorization from Christian.
 
 ## GitHub agent identity
 
