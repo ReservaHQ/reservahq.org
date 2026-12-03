@@ -135,7 +135,7 @@ function getInitialTheme(): Theme {
 
 function applyTheme(theme: Theme) {
   document.documentElement.setAttribute('data-theme', theme)
-  const themeColor = theme === 'dark' ? '#0a0a0a' : '#ffffff'
+  const themeColor = theme === 'dark' ? '#0a0a0a' : '#f4f7f4'
   document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute('content', themeColor)
 }
 
@@ -189,7 +189,7 @@ function App() {
   }
 
   return (
-    <main>
+    <main class="lp lp-consumer">
       <div class="grain" aria-hidden="true" />
       <nav class="nav shell" aria-label={t().navLabel}>
         <a class="brand" href="/" aria-label="ReservaHQ, inicio">
@@ -234,7 +234,7 @@ function App() {
         </div>
       </nav>
 
-      <section class="hero shell">
+      <section class="hero shell lp-hero-home">
         <div class="hero-copy">
           <p class="kicker"><span class="pulse" /> {t().kicker}</p>
           <h1>
@@ -247,10 +247,10 @@ function App() {
             {t().ecosystemCta} <span aria-hidden="true">↓</span>
           </a>
         </div>
-        <div class="hero-mark" aria-hidden="true">
-          <div class="orbit orbit-one" />
-          <div class="orbit orbit-two" />
-          <img src="/reservahq-icon.png" alt="" />
+        <div class="hero-mark lp-hero-art" aria-hidden="true">
+          <div class="lp-hero-art__stage">
+            <img class="lp-hero-art__img" src="/reservahq-icon.png" alt="" />
+          </div>
           <span class="mark-caption">
             {t().markCaption[0]}
             <br />
