@@ -90,7 +90,7 @@ const copy: Record<Locale, LocaleCopy> = {
     intro:
       'ReservaHQ crea productos digitales para negocios que cuidan su tiempo, sus clientes y cada detalle de lo que hacen.',
     ecosystemCta: 'Conocé el ecosistema',
-    markCaption: ['Hecho para', 'gente ocupada.'],
+    markCaption: ['Pensado para', 'gente ocupada.'],
     ecosystem: 'El ecosistema ReservaHQ',
     sectionNote: 'Herramientas con una cosa en común:',
     sectionEmphasis: 'menos fricción.',
